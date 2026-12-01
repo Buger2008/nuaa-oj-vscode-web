@@ -35,12 +35,12 @@ npx vsce package --no-dependencies --allow-missing-repository
 
 ## 发布
 
-当前版本：`0.1.17`
+当前版本：`0.1.18`
 
 ```bash
 npx vsce package --no-dependencies --allow-missing-repository
-gh release create 0.1.17 -R Buger2008/nuaa-oj-vscode-web --title 0.1.17 --notes "..." --target <commit>
-gh release upload 0.1.17 nuaa-oj-vscode-web-0.1.17.vsix -R Buger2008/nuaa-oj-vscode-web --clobber
+gh release create 0.1.18 -R Buger2008/nuaa-oj-vscode-web --title 0.1.18 --notes "..." --target <commit>
+gh release upload 0.1.18 nuaa-oj-vscode-web-0.1.18.vsix -R Buger2008/nuaa-oj-vscode-web --clobber
 ```
 
 ## 已知限制
