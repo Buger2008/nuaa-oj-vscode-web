@@ -1,5 +1,7 @@
 // Types mirroring the HOJ (NUAA OJ) backend DTOs. Intentionally permissive.
 
+import type { FilePackInfo } from './samples';
+
 export interface UserInfo {
   uid: string;
   username: string;
@@ -45,6 +47,8 @@ export interface Problem {
   isFileIO?: boolean;
   ioReadFileName?: string | null;
   ioWriteFileName?: string | null;
+  filePackEnabled?: boolean;
+  filePackVersion?: string | null;
   openCaseResult?: boolean;
   isRemoveEndBlank?: boolean;
   gid?: number | null;
@@ -56,6 +60,7 @@ export interface ProblemDetail {
   problem: Problem;
   tags: Tag[];
   languages?: string[];
+  filePack?: FilePackInfo;
   [k: string]: any;
 }
 

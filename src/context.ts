@@ -1,6 +1,6 @@
 import * as vscode from 'vscode';
 import { ProblemDetail } from './types';
-import { Sample, parseSamples } from './samples';
+import { FilePackInfo, Sample, filePackSampleToSample, parseSamples } from './samples';
 
 export type ProblemKind = 'problem' | 'training' | 'contest';
 
@@ -18,6 +18,8 @@ export interface ProblemContext {
   isFileIO: boolean;
   ioReadFileName?: string | null;
   ioWriteFileName?: string | null;
+  filePack?: FilePackInfo;
+  filePackEnabled?: boolean;
   samples: Sample[];
   language?: string;
   /** Languages this problem actually allows (from detail.languages). */
@@ -149,7 +151,9 @@ export function buildContext(
     isFileIO: !!p.isFileIO,
     ioReadFileName: p.ioReadFileName ?? null,
     ioWriteFileName: p.ioWriteFileName ?? null,
-    samples: parseSamples(p.examples),
+    filePack: detail.filePack,
+    filePackEnabled: !!p.filePackEnabled,
+    samples: detail.filePack ? detail.filePack.samples.map(filePackSampleToSample) : parseSamples(p.examples),
     allowedLanguages: Array.isArray(detail.languages) && detail.languages.length ? detail.languages.slice() : undefined,
     description: p.description,
     codeTemplates: detail.codeTemplate && typeof detail.codeTemplate === 'object' ? detail.codeTemplate : undefined,
@@ -265,7 +269,8 @@ export function problemFolderUri(ctx: ProblemContext): vscode.Uri | undefined {
 export async function saveContext(folder: vscode.Uri, ctx: ProblemContext): Promise<void> {
   await vscode.workspace.fs.createDirectory(folder);
   const metaUri = vscode.Uri.joinPath(folder, META_FILENAME);
-  const data = new TextEncoder().encode(JSON.stringify(ctx, null, 2));
+  const { filePack: _filePack, ...persisted } = ctx;
+  const data = new TextEncoder().encode(JSON.stringify(persisted, null, 2));
   await vscode.workspace.fs.writeFile(metaUri, data);
 }
 
