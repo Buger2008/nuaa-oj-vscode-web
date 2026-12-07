@@ -5,6 +5,7 @@ import { ProblemContext, languageToExtension } from './context';
 import { RunResult } from './cloudTypes';
 import { InitialState, renderProblemHtml } from './statement';
 import type { FilePackSample } from './samples';
+import { filePackSampleToSample } from './samples';
 
 export interface ProblemPanelHost {
   runCloudTest(ctx: ProblemContext, onProgress?: (text: string) => void, customInput?: string, filePackSample?: FilePackSample): Promise<RunResult>;
@@ -67,6 +68,13 @@ export class ProblemPanel {
     extensionUri: vscode.Uri,
     reveal = true,
   ): Promise<ProblemPanel> {
+    if (detail?.filePack) {
+      ctx.filePack = detail.filePack;
+      ctx.filePackEnabled = true;
+      ctx.samples = detail.filePack.samples.map(filePackSampleToSample);
+    } else if ((detail?.problem as any)?.filePackEnabled) {
+      ctx.filePackEnabled = true;
+    }
     const key = ProblemPanel.key(ctx);
     let existing = ProblemPanel.current.get(key);
     if (existing && existing.isDisposed) {
