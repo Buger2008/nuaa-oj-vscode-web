@@ -29,6 +29,10 @@ export const promises = {
       isFile: () => type === vscode.FileType.File,
     }));
   },
+  async readFile(filePath: string, encoding?: string): Promise<any> {
+    const data = await vscode.workspace.fs.readFile(uriOf(filePath));
+    return encoding ? new TextDecoder().decode(data) : data;
+  },
   async rm(filePath: string, options?: { recursive?: boolean; force?: boolean }): Promise<void> {
     await vscode.workspace.fs.delete(uriOf(filePath), {
       recursive: !!options?.recursive,
